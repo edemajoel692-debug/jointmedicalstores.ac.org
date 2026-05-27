@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Application – Joint Medical Stores</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+  :root {
+    --green-deep: #0a3d2b;
+    --green-mid: #145c3e;
+    --green-bright: #1d8a5a;
+    --green-light: #d4efe3;
+    --gold: #c8a84b;
+    --gold-light: #f5ecd4;
+    --white: #ffffff;
+    --off-white: #f7f9f7;
+    --gray: #6b7280;
+    --gray-light: #e8ede9;
+    --text-dark: #0d1f16;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER BANNER */
+  .header {
+    background: var(--green-deep);
+    border-bottom: 3px solid var(--gold);
+    padding: 20px 5%;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .logo {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 17px; color: var(--green-deep);
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--white); font-weight: 600;
+  }
+  .header-text p { font-size: 13px; color: var(--gold); font-weight: 300; }
+
+  /* MAIN LAYOUT */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--green-mid);
+    border-radius: 14px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(200,168,75,0.08);
+  }
+  .hero-card::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -30px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(200,168,75,0.06);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-deep);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    color: var(--white); margin-bottom: 12px; line-height: 1.2;
+    position: relative; z-index: 2;
+  }
+  .hero-card h2 em { color: var(--gold); font-style: normal; }
+  .hero-card p { color: rgba(255,255,255,0.75); font-size: 15px; max-width: 520px; position: relative; z-index: 2; }
+
+  /* INFO PILLS */
+  .info-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 20px; position: relative; z-index: 2;
+  }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 13px; padding: 6px 14px; border-radius: 20px;
+  }
+
+  /* PAYMENT NOTICE */
+  .payment-notice {
+    background: var(--white);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-bottom: 28px;
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .pay-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .pay-details h4 {
+    font-size: 15px; font-weight: 600; color: var(--green-deep);
+    margin-bottom: 8px; font-family: 'DM Sans', sans-serif;
+  }
+  .pay-details p { font-size: 14px; color: var(--gray); margin-bottom: 4px; }
+  .pay-amount {
+    font-size: 26px; font-weight: 700; color: var(--green-deep);
+    font-family: 'Playfair Display', serif;
+    margin: 6px 0;
+  }
+  .pay-number {
+    display: inline-block;
+    background: var(--green-deep); color: var(--white);
+    font-size: 16px; font-weight: 600;
+    padding: 8px 20px; border-radius: 6px; margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--gray-light);
+    padding: 40px;
+  }
+  .form-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--green-deep);
+    margin-bottom: 6px;
+  }
+  .form-card > p { font-size: 14px; color: var(--gray); margin-bottom: 30px; }
+
+  .form-section-title {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green-bright);
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .form-section-title:first-of-type { margin-top: 0; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--text-dark); margin-bottom: 6px;
+  }
+  .form-required { color: #c0392b; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--gray-light);
+    border-radius: 8px; font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark); background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: auto;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--green-bright);
+    box-shadow: 0 0 0 3px rgba(29,138,90,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  /* SUBMIT */
+  .header { cursor: pointer; }
+  .header:hover { background: #0d4a34; }
+  .back-bar {
+    background: var(--off-white);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 10px 5%;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--green-bright);
+    font-weight: 600; cursor: pointer;
+    text-decoration: none;
+  }
+  .back-bar:hover { background: #edf7f2; }
+
+  /* FILE UPLOAD */
+  .upload-box {
+    border: 2px dashed var(--gray-light);
+    border-radius: 10px;
+    padding: 20px 18px;
+    background: var(--off-white);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .upload-box:hover { border-color: var(--green-bright); background: #edf7f2; }
+  .upload-box.has-file { border-color: var(--green-bright); background: #edf7f2; border-style: solid; }
+  .upload-box input[type="file"] {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer; z-index: 2;
+  }
+  .upload-inner { display: flex; align-items: center; gap: 14px; pointer-events: none; }
+  .upload-icon { font-size: 28px; flex-shrink: 0; }
+  .upload-text h5 { font-size: 14px; font-weight: 600; color: var(--green-deep); margin-bottom: 3px; font-family: 'DM Sans', sans-serif; }
+  .upload-text p { font-size: 12px; color: var(--gray); }
+  .upload-filename { font-size: 13px; color: var(--green-bright); font-weight: 600; margin-top: 8px; display: none; }
+  .upload-note { font-size: 12px; color: var(--gray); margin-top: 8px; }
+
+  .submit-section { margin-top: 32px; }
+  .submit-btn {
+    width: 100%; padding: 16px;
+    background: var(--green-deep); color: var(--white);
+    border: none; border-radius: 8px;
+    font-size: 16px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+  }
+  .submit-btn:hover { background: var(--green-bright); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: var(--gray); cursor: not-allowed; }
+  .submit-note { text-align: center; font-size: 12px; color: var(--gray); margin-top: 10px; }
+
+  /* ALERTS */
+  .alert {
+    display: none; padding: 16px 20px; border-radius: 10px;
+    margin-bottom: 24px; font-size: 14px; font-weight: 500; line-height: 1.6;
+  }
+  .alert-success { background: #d4efe3; color: #0a3d2b; border: 1.5px solid #1d8a5a; }
+  .alert-error { background: #fde8e8; color: #7b1f1f; border: 1.5px solid #e24b4a; }
+
+  /* FOOTER */
+  .page-footer {
+    text-align: center; margin-top: 40px;
+    font-size: 13px; color: var(--gray);
+  }
+  .page-footer a { color: var(--green-bright); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .form-card { padding: 24px 20px; }
+    .hero-card { padding: 28px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .payment-notice { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-bar">
+  ← Back to Joint Medical Stores Main Website
+</a>
+
+<div class="header" onclick="window.location.href='index.html'" title="Go to main website">
+  <div class="logo">JMS</div>
+  <div class="header-text">
+    <h1>Joint Medical Stores</h1>
+    <p>Entebbe Road, Kampala, Uganda — Click to visit main website</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div class="hero-badge">Now Accepting Applications</div>
+    <h2>Internship <em>Programme</em> 2025</h2>
+    <p>Gain hands-on industry experience at one of Uganda's leading pharmaceutical organisations. Open to Diploma and Degree undergraduate students.</p>
+    <div class="info-pills">
+      <span class="pill">🎓 Diploma & Degree Students</span>
+      <span class="pill">⏰ Deadline: June 3rd, 2025</span>
+      <span class="pill">📅 June 8th – August 28th, 2025</span>
+      <span class="pill">🏥 10 Departments</span>
+      <span class="pill">📜 Certificate Awarded</span>
+    </div>
+  </div>
+
+  <!-- DEADLINE NOTICE -->
+  <div style="background:#fff3cd; border:2px solid #c8a84b; border-radius:12px; padding:18px 24px; margin-bottom:20px; display:flex; gap:14px; align-items:flex-start;">
+    <div style="font-size:26px; flex-shrink:0;">⏰</div>
+    <div>
+      <h4 style="font-size:15px; font-weight:700; color:#0a3d2b; margin-bottom:6px; font-family:'DM Sans',sans-serif;">Important Dates — Please Note</h4>
+      <p style="font-size:14px; color:#374151; margin-bottom:4px;">📌 <strong>Application Deadline: June 3rd, 2025</strong> — No applications accepted after this date.</p>
+      <p style="font-size:14px; color:#374151; margin-bottom:4px;">🗓️ <strong>Internship Start Date: June 8th, 2025</strong></p>
+      <p style="font-size:14px; color:#374151;">🏁 <strong>Internship End Date: August 28th, 2025</strong></p>
+      <p style="font-size:13px; color:#6b7280; margin-top:8px;">Acceptance letters will be sent to all successful applicants before the start date. Only shortlisted candidates will be contacted.</p>
+    </div>
+  </div>
+
+  <!-- PAYMENT NOTICE -->
+  <div class="payment-notice">
+    <div class="pay-icon">⚠️</div>
+    <div class="pay-details">
+      <h4>Registration Fee Required Before Applying</h4>
+      <p>All applicants must pay a non-refundable registration fee of:</p>
+      <div class="pay-amount">UGX 20,000</div>
+      <p>Send via <strong>MTN or Airtel Mobile Money</strong> to:</p>
+      <div class="pay-number">📱 0771824796</div>
+      <p style="margin-top: 10px; font-size: 13px;">Include your full name as the reference. Enter the transaction ID in the form below.</p>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <h3>Internship Application Form</h3>
+    <p>Fill in all fields carefully. Fields marked <span class="form-required">*</span> are required. <strong style="color:#c0392b;">Deadline: June 3rd, 2025.</strong> Successful applicants start on <strong>June 8th</strong> and finish <strong>August 28th, 2025.</strong></p>
+
+    <div class="alert alert-success" id="successMsg">
+      ✅ <strong>Application Received!</strong> Thank you for applying to Joint Medical Stores. We have received your application successfully and will get back to you shortly. Please check your email for a confirmation message. Acceptance letters will be sent to all qualified candidates. <br><br>
+      🔄 You will be redirected to the main website in 5 seconds... <a href="index.html" style="color:var(--green-deep); font-weight:700;">Click here if not redirected.</a>
+    </div>
+    <div class="alert alert-error" id="errorMsg">
+      ❌ Submission failed. Please check your details and try again, or contact us at edemajoel692@gmail.com.
+    </div>
+
+    <form id="internshipForm">
+
+      <div class="form-section-title">Personal Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span class="form-required">*</span></label>
+          <input type="text" name="first_name" placeholder="e.g. John" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name <span class="form-required">*</span></label>
+          <input type="text" name="last_name" placeholder="e.g. Mukasa" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address <span class="form-required">*</span></label>
+          <input type="email" name="student_email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number <span class="form-required">*</span></label>
+          <input type="tel" name="phone" placeholder="e.g. 0701234567" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>National ID / Student ID Number <span class="form-required">*</span></label>
+        <input type="text" name="id_number" placeholder="Enter your ID number" required>
+      </div>
+
+      <div class="form-section-title">Academic Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>University / Institution <span class="form-required">*</span></label>
+          <input type="text" name="institution" placeholder="e.g. Makerere University" required>
+        </div>
+        <div class="form-group">
+          <label>Academic Level <span class="form-required">*</span></label>
+          <select name="academic_level" required>
+            <option value="">Select level</option>
+            <option>Diploma (Year 1)</option>
+            <option>Diploma (Year 2)</option>
+            <option>Diploma (Year 3)</option>
+            <option>Degree (Year 1)</option>
+            <option>Degree (Year 2)</option>
+            <option>Degree (Year 3)</option>
+            <option>Degree (Year 4)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Course / Programme of Study <span class="form-required">*</span></label>
+        <input type="text" name="course" placeholder="e.g. BSc Computer Science" required>
+      </div>
+
+      <div class="form-section-title">Internship Preferences</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Department <span class="form-required">*</span></label>
+          <select name="department" required>
+            <option value="">Select department</option>
+            <option>IT / Computer Science</option>
+            <option>Sales & Marketing</option>
+            <option>Pharmacy & Production</option>
+            <option>Finance & Accounting</option>
+            <option>Human Resources</option>
+            <option>Supply Chain & Logistics</option>
+            <option>Quality Assurance</option>
+            <option>Engineering & Maintenance</option>
+            <option>Administration</option>
+            <option>Public Relations & Communications</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Duration</label>
+          <select name="duration">
+            <option>1 Month</option>
+            <option>2 Months</option>
+            <option>3 Months</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Start Date <span class="form-required">*</span></label>
+        <input type="date" name="start_date" required>
+      </div>
+
+      <div class="form-section-title">Payment Confirmation</div>
+      <div class="form-group">
+        <label>Mobile Money Transaction ID <span class="form-required">*</span></label>
+        <input type="text" name="payment_ref" placeholder="e.g. AB1234567890 — from your payment confirmation SMS" required>
+      </div>
+
+      <div class="form-section-title">Required Documents</div>
+      <p style="font-size:13px; color:var(--gray); margin-bottom:16px; margin-top:-8px;">Please upload clear scanned copies or photos of the following documents. Accepted formats: PDF, JPG, PNG (max 5MB each).</p>
+
+      <div class="form-group">
+        <label>University Placement / Internship Letter <span class="form-required">*</span></label>
+        <div class="upload-box" id="placementBox">
+          <input type="file" name="placement_letter" id="placementFile" accept=".pdf,.jpg,.jpeg,.png" required onchange="handleFile(this,'placementBox','placementName')">
+          <div class="upload-inner">
+            <div class="upload-icon">📄</div>
+            <div class="upload-text">
+              <h5>Upload Placement Letter</h5>
+              <p>Official letter from your university authorising the internship</p>
+            </div>
+          </div>
+          <div class="upload-filename" id="placementName"></div>
+        </div>
+        <p class="upload-note">This is the official letter from your faculty/department authorising you to do an industrial placement.</p>
+      </div>
+
+      <div class="form-group">
+        <label>University / Student ID Card <span class="form-required">*</span></label>
+        <div class="upload-box" id="idBox">
+          <input type="file" name="university_id" id="idFile" accept=".pdf,.jpg,.jpeg,.png" required onchange="handleFile(this,'idBox','idName')">
+          <div class="upload-inner">
+            <div class="upload-icon">🪪</div>
+            <div class="upload-text">
+              <h5>Upload University ID Card</h5>
+              <p>A clear photo or scan of both sides of your student ID</p>
+            </div>
+          </div>
+          <div class="upload-filename" id="idName"></div>
+        </div>
+        <p class="upload-note">Ensure the ID clearly shows your name, photo, institution name, and student number.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Academic Transcript / Results (Optional)</label>
+        <div class="upload-box" id="transcriptBox">
+          <input type="file" name="transcript" id="transcriptFile" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'transcriptBox','transcriptName')">
+          <div class="upload-inner">
+            <div class="upload-icon">📋</div>
+            <div class="upload-text">
+              <h5>Upload Transcript (Optional)</h5>
+              <p>Your most recent academic results or transcript</p>
+            </div>
+          </div>
+          <div class="upload-filename" id="transcriptName"></div>
+        </div>
+      </div>
+
+      <div class="form-section-title">Motivation</div>
+      <div class="form-group">
+        <label>Why do you want to intern at JMS? <span class="form-required">*</span></label>
+        <textarea name="motivation" placeholder="Tell us your motivation and what you hope to learn from this internship..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Relevant Skills or Experience</label>
+        <textarea name="skills" placeholder="List any skills, courses, or projects relevant to your preferred department..."></textarea>
+      </div>
+
+      <div class="submit-section">
+        <button type="submit" class="submit-btn" id="submitBtn">Submit My Application →</button>
+        <p class="submit-note">By submitting, you confirm that all information is accurate, you have paid the UGX 20,000 fee, and the documents uploaded are genuine.</p>
+      </div>
+    </form>
+  </div>
+
+  <div class="page-footer">
+    <p>Joint Medical Stores · Entebbe Road, Kampala, Uganda</p>
+    <p style="margin-top: 6px;">📧 <a href="mailto:edemajoel692@gmail.com">edemajoel692@gmail.com</a> &nbsp;|&nbsp; 📱 0771824796</p>
+    <p style="margin-top: 12px;"><a href="index.html" style="color:var(--green-bright); font-weight:600;">← Return to Main Website</a></p>
+  </div>
+
+</div>
+
+<script>
+function handleFile(input, boxId, nameId) {
+  const box = document.getElementById(boxId);
+  const nameEl = document.getElementById(nameId);
+  if (input.files && input.files[0]) {
+    const file = input.files[0];
+    const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    if (file.size > 5 * 1024 * 1024) {
+      alert('File is too large. Maximum size is 5MB. Please compress and try again.');
+      input.value = '';
+      box.classList.remove('has-file');
+      nameEl.style.display = 'none';
+      return;
+    }
+    box.classList.add('has-file');
+    nameEl.textContent = '✅ ' + file.name + ' (' + sizeMB + ' MB)';
+    nameEl.style.display = 'block';
+  }
+}
+</script>
+
+<script>
+(function(){
+  emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+})();
+
+const form = document.getElementById('internshipForm');
+const submitBtn = document.getElementById('submitBtn');
+const successMsg = document.getElementById('successMsg');
+const errorMsg = document.getElementById('errorMsg');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  successMsg.style.display = 'none';
+  errorMsg.style.display = 'none';
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  const fullName = data.first_name + ' ' + data.last_name;
+
+  const adminParams = {
+    to_email: 'edemajoel692@gmail.com',
+    applicant_name: fullName,
+    applicant_email: data.student_email,
+    phone: data.phone,
+    institution: data.institution,
+    academic_level: data.academic_level,
+    course: data.course,
+    department: data.department,
+    start_date: data.start_date,
+    duration: data.duration,
+    id_number: data.id_number,
+    payment_ref: data.payment_ref,
+    motivation: data.motivation,
+    skills: data.skills || 'Not provided',
+    subject: 'New Internship Application – ' + fullName
+  };
+
+  const studentParams = {
+    to_email: data.student_email,
+    to_name: data.first_name,
+    department: data.department,
+    subject: 'Application Received – JMS Internship Programme'
+  };
+
+  Promise.all([
+    emailjs.send('YOUR_EMAILJS_SERVICE_ID', 'YOUR_ADMIN_TEMPLATE_ID', adminParams),
+    emailjs.send('YOUR_EMAILJS_SERVICE_ID', 'YOUR_STUDENT_TEMPLATE_ID', studentParams)
+  ]).then(function() {
+    successMsg.style.display = 'block';
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.reset();
+    setTimeout(function() {
+      window.location.href = 'index.html';
+    }, 5000);
+  }).catch(function(err) {
+    console.error('EmailJS error:', err);
+    errorMsg.style.display = 'block';
+    errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }).finally(function() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit My Application →';
+  });
+});
+</script>
+</body>
+</html>
